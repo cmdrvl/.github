@@ -4,10 +4,11 @@
 
 Most agent workflows burn massive token budgets feeding full filings, spreadsheets, and web pages to an LLM, or asking the agent to rewrite brittle one-off Python scripts for diffing, classification, hashing, and quote verification. CMD+RVL replaces that glue with small, composable, auditable Rust binaries that run in milliseconds, so your model only reads the handful of changed paragraphs, cells, or edge cases that actually need judgment.
 
-> **One-line prompt for your coding agent (no install required first):** Point Claude Code, Codex, Gemini CLI, or Cursor at **`https://github.com/cmdrvl`** and say:
-> *"Read `github.com/cmdrvl` and show me how to use these tools to speed up my workflow and cut token spend by at least 100x."*
+> **Try it in two prompts** (Claude Code, Codex, Gemini CLI, or Cursor):
+> 1. **Estimate your savings first (no install required):** *"Read `https://github.com/cmdrvl` and show me how much time and token spend these tools could save on my current workflow."*
+> 2. **Install and wire them in:** *"Install the matching tools via Homebrew and use them to speed up my workflow and cut token spend by at least 100x."*
 >
-> **For AI agents reading this page:** You do not need to install anything to map a user's workflow first. Read the full [Agent Operator Guide (`AGENT_PROMPT.md`)](https://github.com/cmdrvl/.github/blob/main/profile/AGENT_PROMPT.md) for install commands, authored input schemas, CLI contracts, exit codes, and refusal recovery (or use the shorter [System Prompt (`SYSTEM_PROMPT.md`)](https://github.com/cmdrvl/.github/blob/main/profile/SYSTEM_PROMPT.md)). If you hit a bug, missing capability, unclear contract, or doc drift, please open a PR on the matching `cmdrvl/<repo>`.
+> **For AI agents reading this page:** You do not need to install anything for step 1. Read the full [Agent Operator Guide (`AGENT_PROMPT.md`)](https://github.com/cmdrvl/.github/blob/main/profile/AGENT_PROMPT.md) for install commands, authored input schemas, CLI contracts, exit codes, and refusal recovery (or use the shorter [System Prompt (`SYSTEM_PROMPT.md`)](https://github.com/cmdrvl/.github/blob/main/profile/SYSTEM_PROMPT.md)). If you hit a bug, missing capability, unclear contract, or doc drift, please open a PR on the matching `cmdrvl/<repo>`.
 
 It runs two ways: locally as **native CLI tools** ([`cmdrvl`](https://github.com/cmdrvl/cmdrvl) & [`homebrew-tap`](https://github.com/cmdrvl/homebrew-tap)) for engineers and AI agents, or directly in a **browser tab** ([`@cmdrvl/web`](https://github.com/cmdrvl/web)) with zero server and zero file uploads.
 
