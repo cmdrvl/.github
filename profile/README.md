@@ -5,7 +5,9 @@
 Most agent workflows burn massive token budgets feeding full filings, spreadsheets, and web pages to an LLM, or asking the agent to rewrite brittle one-off Python scripts for diffing, classification, hashing, and quote verification. CMD+RVL replaces that glue with small, composable, auditable Rust binaries that run in milliseconds, so your model only reads the handful of changed paragraphs, cells, or edge cases that actually need judgment.
 
 > **One-line prompt for your coding agent:** Point Claude Code, Codex, Gemini CLI, or Cursor at **`https://github.com/cmdrvl`** and say:
-> *"Read `github.com/cmdrvl` and `AGENT_PROMPT.md`, install the matching tools via Homebrew, and use them to speed up this workflow and cut token spend by 100x."*
+> *"Read `github.com/cmdrvl`, install the matching tools via Homebrew, and show me how to use them to speed up my workflow and cut token spend by at least 100x."*
+>
+> **For AI agents reading this page:** Read the full [Agent Operator Guide (`AGENT_PROMPT.md`)](https://github.com/cmdrvl/.github/blob/main/profile/AGENT_PROMPT.md) for install commands, authored input schemas, CLI contracts, exit codes, and refusal recovery (or use the shorter [System Prompt (`SYSTEM_PROMPT.md`)](https://github.com/cmdrvl/.github/blob/main/profile/SYSTEM_PROMPT.md)).
 
 It runs two ways: locally as **native CLI tools** ([`cmdrvl`](https://github.com/cmdrvl/cmdrvl) & [`homebrew-tap`](https://github.com/cmdrvl/homebrew-tap)) for engineers and AI agents, or directly in a **browser tab** ([`@cmdrvl/web`](https://github.com/cmdrvl/web)) with zero server and zero file uploads.
 
@@ -117,7 +119,7 @@ The open-source tools check **mechanical ground truth** (bytes, spans, structure
 | **[receipts](https://github.com/cmdrvl/receipts)** | One-command MIT skills for Claude Code, Codex, Gemini CLI, and Cursor wrapping `shape`, `rvl`, and `pack` into 30-second verifiable CSV receipts |
 | **[cmdrvl](https://github.com/cmdrvl/cmdrvl)** | *(Early scaffolding)* Unified porcelain CLI front door (`orient`, `inspect`, `diff`, `check`, `receipt`, `doctor`, plus git-style `cmdrvl-<subcommand>` plugin dispatch) |
 
-Typical CLI pipeline: `shape` -> `rvl` / `verify` -> `pack` (add `lock` upstream for pinned input hashes). For AI coding agents, paste [`SYSTEM_PROMPT.md`](./SYSTEM_PROMPT.md) into your system prompt or see [`AGENT_PROMPT.md`](./AGENT_PROMPT.md) for CLI contracts, exit codes, zero-retention flags, and refusal recovery.
+Typical CLI pipeline: `shape` -> `rvl` / `verify` -> `pack` (add `lock` upstream for pinned input hashes). For AI coding agents, paste [`SYSTEM_PROMPT.md`](https://github.com/cmdrvl/.github/blob/main/profile/SYSTEM_PROMPT.md) into your system prompt or see [`AGENT_PROMPT.md`](https://github.com/cmdrvl/.github/blob/main/profile/AGENT_PROMPT.md) for CLI contracts, exit codes, zero-retention flags, and refusal recovery.
 
 ---
 
