@@ -1,19 +1,24 @@
 # CMD+RVL
 
-**Checkable financial and document analysis in deterministic Rust.**
+**Cut AI agent token spend by 100x to 1000x on data and document workflows with deterministic Rust tools.**
 
-AI models are strong at reading filings, drafting memos, and orchestrating workflows, and weak at silent math, schema drift, and byte-accurate citations. CMD+RVL moves quote grounding, filing redlines, structural gates, numeric diffs, and offline evidence sealing into small, auditable Rust engines you can use today.
+Most agent workflows burn massive token budgets feeding full filings, spreadsheets, and web pages to an LLM, or asking the agent to rewrite brittle one-off Python scripts for diffing, classification, hashing, and quote verification. CMD+RVL replaces that glue with small, composable, auditable Rust binaries that run in milliseconds, so your model only reads the handful of changed paragraphs, cells, or edge cases that actually need judgment.
 
-It runs two ways: directly in a **browser tab** ([`@cmdrvl/web`](https://github.com/cmdrvl/web)) with zero server and zero file uploads, or locally as **native CLI tools** ([`cmdrvl`](https://github.com/cmdrvl/cmdrvl) & [`homebrew-tap`](https://github.com/cmdrvl/homebrew-tap)) for engineers and AI agents.
+> **One-line prompt for your coding agent:** Point Claude Code, Codex, Gemini CLI, or Cursor at **`https://github.com/cmdrvl`** and say:
+> *"Read `github.com/cmdrvl` and `AGENT_PROMPT.md`, install the matching tools via Homebrew, and use them to speed up this workflow and cut token spend by 100x."*
+
+It runs two ways: locally as **native CLI tools** ([`cmdrvl`](https://github.com/cmdrvl/cmdrvl) & [`homebrew-tap`](https://github.com/cmdrvl/homebrew-tap)) for engineers and AI agents, or directly in a **browser tab** ([`@cmdrvl/web`](https://github.com/cmdrvl/web)) with zero server and zero file uploads.
 
 ---
 
 ## What You Can Do Today
 
-- **Build checkable memos, research pages, and Claude Artifacts.** Pair static pages, internal tools, or Claude Artifacts with [`@cmdrvl/web`](https://github.com/cmdrvl/web) (WASM functions plus a ready-to-use Artifact prompt) so readers can verify cited quotes, numeric scales, and `lock.v0` source hashes locally in their browser—even offline.
+- **Replace ad-hoc agent Python and full-document LLM loops.** Instead of burning 50k+ tokens per file asking an LLM to scan whole documents or hand-rolling brittle parsers, route and diff files in milliseconds with [`fingerprint`](https://github.com/cmdrvl/fingerprint), [`redline`](https://github.com/cmdrvl/redline), [`shape`](https://github.com/cmdrvl/shape), and [`rvl`](https://github.com/cmdrvl/rvl), pass only short targeted excerpts to the model, and pin every claim with [`lock`](https://github.com/cmdrvl/lock), [`verify ground`](https://github.com/cmdrvl/verify), and [`pack`](https://github.com/cmdrvl/pack).
+- **Build checkable memos, research pages, and Claude Artifacts.** Pair static pages, internal tools, or Claude Artifacts with [`@cmdrvl/web`](https://github.com/cmdrvl/web) (WASM functions plus a ready-to-use Artifact prompt) so readers can verify cited quotes, numeric scales, and `lock.v0` source hashes locally in their browser, even offline.
 - **Redline SEC filings and contracts in under a second without burning LLM tokens.** [`redline`](https://github.com/cmdrvl/redline) compares two 5.5 MB 10-K filings in about half a second, strips CSS and reflow noise, and flags real numeric and clause changes with exact original `[start, end)` byte offsets.
 - **Gate and diff financial tables and data tapes deterministically.** [`shape`](https://github.com/cmdrvl/shape) stops incomparable files before bad math runs, and [`rvl`](https://github.com/cmdrvl/rvl) isolates the smallest set of cells explaining >=95% of unscaled numeric movement (best used on single-unit tables or columns scoped via `--profile`).
-- **Hand auditors a portable receipt that verifies offline years later.** [`lock`](https://github.com/cmdrvl/lock) and [`pack`](https://github.com/cmdrvl/pack) bundle exact input hashes, rules, profiles, and verdicts into one content-addressed folder verifiable offline with `pack verify`—no server, no account, no vendor lock-in.
+- **Crowdsource your company's data logic without moving raw files.** Capture document templates ([`fingerprint`](https://github.com/cmdrvl/fingerprint)), canonical key mappings ([`canon`](https://github.com/cmdrvl/canon)), column lenses ([`profile`](https://github.com/cmdrvl/profile)), and policy rules ([`verify`](https://github.com/cmdrvl/verify), [`assess`](https://github.com/cmdrvl/assess)) as small versioned files while raw data stays put.
+- **Hand auditors a portable receipt that verifies offline years later.** [`lock`](https://github.com/cmdrvl/lock) and [`pack`](https://github.com/cmdrvl/pack) bundle exact input hashes, rules, profiles, and verdicts into one content-addressed folder verifiable offline with `pack verify` (no server, no account, no vendor lock-in).
 
 ---
 
