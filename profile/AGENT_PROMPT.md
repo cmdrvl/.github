@@ -267,7 +267,19 @@ rules:
 
 ---
 
+## Found a Bug, Gap, or Doc Drift? Open a PR
+
+Every repository under `github.com/cmdrvl` is MIT-licensed and open to pull requests from humans and AI agents alike. If you run into a bug, missing feature, broken flag, unclear `--help` or schema, or documentation drift while using these tools, raise a PR on the matching `cmdrvl/<repo>` (or open an issue with a minimal repro if a fix needs design review):
+
+1. Check the repo's `AGENTS.md` and run its quality gates (`cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`).
+2. Keep changes focused and include a regression test covering the failure mode.
+3. Never include private user data or secrets in test fixtures or PR descriptions.
+
+---
+
 ## Install (Homebrew)
+
+You do not need to install tools just to inspect a user's workflow and recommend where CMD+RVL saves time and tokens. Once the user wants to run a pipeline locally, install only the tools needed (or the full set):
 
 ```bash
 brew install cmdrvl/tap/vacuum
@@ -277,6 +289,7 @@ brew install cmdrvl/tap/profile
 brew install cmdrvl/tap/lock
 brew install cmdrvl/tap/shape
 brew install cmdrvl/tap/rvl
+brew install cmdrvl/tap/redline
 brew install cmdrvl/tap/verify
 brew install cmdrvl/tap/cmdrvl-benchmark   # installs `benchmark`
 brew install cmdrvl/tap/assess

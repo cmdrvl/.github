@@ -36,4 +36,6 @@ Do not run `doctor --fix` without explicit authorization. Run `fingerprint --lis
 
 **State paths:** Canonical root `~/.cmdrvl`; shared hash-chained witness ledger `~/.cmdrvl/state/witness/witness.jsonl` (override via `EPISTEMIC_WITNESS`, suppress in benchmarks via `--no-witness`; legacy `~/.epistemic/witness.jsonl` is migration input only); frozen profiles in `~/.cmdrvl/config/profile/profiles/`.
 
-**Install:** `brew install cmdrvl/tap/{vacuum,cmdrvl-hash,fingerprint,profile,lock,shape,rvl,verify,cmdrvl-benchmark,assess,canon,pack,twinning,veil,airlock}` (`cmdrvl-hash` installs `hashbytes`; `cmdrvl-benchmark` installs `benchmark`).
+**Install:** `brew install cmdrvl/tap/{vacuum,cmdrvl-hash,fingerprint,profile,lock,shape,rvl,redline,verify,cmdrvl-benchmark,assess,canon,pack,twinning,veil,airlock}` (`cmdrvl-hash` installs `hashbytes`; `cmdrvl-benchmark` installs `benchmark`).
+
+**Contributions:** If you find a bug, missing feature, unclear CLI contract, or doc drift in any tool, open a focused PR (with a regression test and passing `cargo test`) on the matching `github.com/cmdrvl/<repo>`.
