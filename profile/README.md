@@ -20,7 +20,7 @@ It runs two ways: locally as **native CLI tools** ([`cmdrvl`](https://github.com
 - **Build checkable memos, research pages, and Claude Artifacts.** Pair static pages, internal tools, or Claude Artifacts with [`@cmdrvl/web`](https://github.com/cmdrvl/web) (WASM functions plus a ready-to-use Artifact prompt) so readers can verify cited quotes, numeric scales, and `lock.v0` source hashes locally in their browser, even offline.
 - **Redline SEC filings and contracts in under a second without burning LLM tokens.** [`redline`](https://github.com/cmdrvl/redline) compares two 5.5 MB 10-K filings in about half a second, strips CSS and reflow noise, and flags real numeric and clause changes with exact original `[start, end)` byte offsets.
 - **Gate and diff financial tables and data tapes deterministically.** [`shape`](https://github.com/cmdrvl/shape) stops incomparable files before bad math runs, and [`rvl`](https://github.com/cmdrvl/rvl) isolates the smallest set of cells explaining >=95% of unscaled numeric movement (best used on single-unit tables or columns scoped via `--profile`).
-- **Crowdsource your company's data logic without moving raw files.** Capture document templates ([`fingerprint`](https://github.com/cmdrvl/fingerprint)), canonical key mappings ([`canon`](https://github.com/cmdrvl/canon)), column lenses ([`profile`](https://github.com/cmdrvl/profile)), and policy rules ([`verify`](https://github.com/cmdrvl/verify), [`assess`](https://github.com/cmdrvl/assess)) as small versioned files while raw data stays put.
+- **Crowdsource your company's data logic without moving raw files.** Capture document templates ([`fingerprint`](https://github.com/cmdrvl/fingerprint)), canonical key mappings ([`canon`](https://github.com/cmdrvl/canon)), column lenses ([`profile`](https://github.com/cmdrvl/profile)), population sufficiency specs ([`coverage`](https://github.com/cmdrvl/coverage)), and policy rules ([`verify`](https://github.com/cmdrvl/verify), [`assess`](https://github.com/cmdrvl/assess)) as small versioned files while raw data stays put.
 - **Hand auditors a portable receipt that verifies offline years later.** [`lock`](https://github.com/cmdrvl/lock) and [`pack`](https://github.com/cmdrvl/pack) bundle exact input hashes, rules, profiles, and verdicts into one content-addressed folder verifiable offline with `pack verify` (no server, no account, no vendor lock-in).
 
 ---
@@ -129,18 +129,19 @@ Typical CLI pipeline: `shape` -> `rvl` / `verify` -> `pack` (add `lock` upstream
 The repositories below support larger data pipelines, local agent workflows, and our commercial stack. They share the same refusal and contract model, and can be adopted independently when needed.
 
 <details>
-<summary>Data prep, provenance, and grading (profile, fingerprint, canon, assess, benchmark, vacuum, hashbytes, decoding)</summary>
+<summary>Data prep, provenance, and grading (profile, fingerprint, canon, coverage, decoding, assess, benchmark, vacuum, hashbytes)</summary>
 
 | Repo | What it does |
 |------|-------------|
 | **[profile](https://github.com/cmdrvl/profile)** | Drafts, lints, slices preambles, suggests keys, and freezes immutable SHA-256 column-scoping configs for downstream tools |
 | **[fingerprint](https://github.com/cmdrvl/fingerprint)** | Deterministic template recognition and content hashing across CSV, Excel (`.xlsx`/`.xls`), PDF, HTML, and Markdown |
 | **[canon](https://github.com/cmdrvl/canon)** | Deterministic identifier and entity resolution against versioned local registries, plus evidence sessions and crosswalk exports |
+| **[coverage](https://github.com/cmdrvl/coverage)** | Deterministic population coverage (`k/N`, `$obs/$declared`), field completeness, and statistical adequacy (`n`, `n_eff`, `n_indep`, stratum balance, `canon` unresolved intervals) emitting `assess`-ready `policy_signals` bands |
+| **[decoding](https://github.com/cmdrvl/decoding)** | Deterministic convergence engine that settles conflicting multi-source claims with source-ancestry deduplication |
 | **[assess](https://github.com/cmdrvl/assess)** | Turns upstream evidence bundles into a deterministic `PROCEED` / `PROCEED_WITH_RISK` / `ESCALATE` / `BLOCK` verdict from versioned policy YAML |
 | **[benchmark](https://github.com/cmdrvl/benchmark)** | Scores candidate extractions against human-validated gold assertions, separating `wrong_value` (accuracy) from `missing` (coverage) |
 | **[vacuum](https://github.com/cmdrvl/vacuum)** | Enumerates directories into a deterministic sorted JSONL manifest (ships `vacuum` and `s3-to-vacuum`) |
 | **[hashbytes](https://github.com/cmdrvl/hash)** | Constant-memory, parallel SHA-256 / BLAKE3 byte identity over manifest streams (Homebrew formula: `cmdrvl-hash`) |
-| **[decoding](https://github.com/cmdrvl/decoding)** | Deterministic convergence engine that settles conflicting multi-source claims with source-ancestry deduplication |
 
 </details>
 
@@ -200,7 +201,7 @@ brew install cmdrvl/tap/{redline,shape,rvl,verify,lock,pack}
 Full CLI suite via Homebrew:
 
 ```bash
-brew install cmdrvl/tap/{vacuum,cmdrvl-hash,fingerprint,profile,lock,shape,rvl,redline,verify,cmdrvl-benchmark,assess,canon,pack,veil,airlock,twinning,decoding}
+brew install cmdrvl/tap/{vacuum,cmdrvl-hash,fingerprint,profile,lock,shape,rvl,redline,verify,coverage,cmdrvl-benchmark,assess,canon,pack,veil,airlock,twinning,decoding}
 ```
 
 *(`cmdrvl-hash` installs `hashbytes`; `cmdrvl-benchmark` installs `benchmark`; `vacuum` installs `vacuum` and `s3-to-vacuum`; `twinning` installs `twinning` and `twinning-mcp`.)*

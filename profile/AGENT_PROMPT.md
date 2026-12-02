@@ -21,7 +21,7 @@ Do not treat these tools as 15 disconnected CLIs. Operate them as **one linked a
     L0–L1  Identity & Scope    vacuum · s3-to-vacuum · hashbytes · lock
     L2     Type & Lens         fingerprint · profile (draft -> frozen)
     L4     Comparability/Diff  shape (gate) · rvl (minimal numeric explanation)
-    L5     Closure & Rules     verify · canon (exact lookup / entity / geo) · decoding
+    L5     Closure & Rules     verify · canon (exact lookup / entity / geo) · decoding · coverage
     L6     Decision            benchmark · assess (PROCEED | RISK | ESCALATE | BLOCK)
     L7–L8  Seal & Accrete      pack · witness ledger · versioned registries & champions
     L10    Agent Control       --robot-triage · --describe · capabilities · cmdrvl orient
@@ -70,6 +70,7 @@ vacuum /data/delivery/ | hashbytes | fingerprint --fp csv.v0 | lock --dataset-id
 | **verify** | Deterministic constraint evaluation (`verify run`) and verbatim quote/scale grounding (`verify ground`) | `verify data.csv --rules rules.yaml --json` / `verify run constraints.verify.json --bind name=path` |
 | **canon** | Identity compiler: exact registry lookup (`canon <INPUT>`) + deterministic `canon entity` / `canon geo` workbenches | `canon positions.csv --registry reg/ --column cusip --json` |
 | **decoding** | Deterministic resolution of conflicting claims into canonical outputs | `decoding --describe` |
+| **coverage** | Population coverage (`k/N`, `$obs/$declared`), field completeness, and statistical adequacy (`n`, `n_eff`, `n_indep`, `canon` unresolved intervals) emitting `assess`-ready bands | `coverage obs.csv --spec spec.yaml --declared-total 450000000 --json` |
 
 ### L6–L7: Scoring, Policy Decisions & Sealing
 
@@ -233,6 +234,22 @@ rules:
 {"entity":"2","field":"amount","expected":"2000"}
 ```
 
+### `coverage` Spec YAML (`coverage obs.csv --spec spec.yaml [--universe name=path | --declared-total N] --json`)
+```yaml
+schema_version: 1
+spec_id: cmbs.pari_passu.whole_loan.v1
+claim_type: exact_sum
+columns:
+  key: [canon_note_id]
+  weight: cut_off_balance
+thresholds:
+  universe:
+    complete_min: 0.995
+    partial_min: 0.01
+    over_coverage_max: 1.005
+    allow_unknown_universe: false
+```
+
 ### `assess` Policy YAML (`assess shape.json rvl.json verify.json --policy policy.yaml --json`)
 ```yaml
 schema_version: 1
@@ -264,6 +281,8 @@ rules:
 | `E_COLUMN_NOT_FOUND` | `canon`, `profile` | Check column spelling against `shape` / `profile draft init` |
 | `E_TOO_LARGE` | `shape`, `rvl` | Increase `--max-rows`/`--max-bytes` or partition input |
 | `E_AMBIGUOUS_PROFILE` | `shape`, `rvl` | Pass either `--profile` or `--profile-id`, not both |
+| `E_DUPLICATE_KEY` | `coverage` | Deduplicate or roll up observed/universe input to entity grain `--key` |
+| `E_BAD_SPEC` | `coverage` | Inspect `detail.problem` (e.g., bind missing threshold section or column) |
 
 ---
 
@@ -291,6 +310,8 @@ brew install cmdrvl/tap/shape
 brew install cmdrvl/tap/rvl
 brew install cmdrvl/tap/redline
 brew install cmdrvl/tap/verify
+brew install cmdrvl/tap/coverage
+brew install cmdrvl/tap/decoding
 brew install cmdrvl/tap/cmdrvl-benchmark   # installs `benchmark`
 brew install cmdrvl/tap/assess
 brew install cmdrvl/tap/canon
