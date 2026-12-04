@@ -207,7 +207,7 @@ When authoring input files for `verify`, `benchmark`, or `assess`, use these exa
 
 ### `verify ground` Claims JSONL (UTF-8 text, Markdown, or HTML documents)
 ```json
-{"claim_id":"c1","source":"filing","quote":"cash totaled $41.2 million","value":41.2,"scale":"millions","unit":"USD"}
+{"claim_id":"c1","source":"filing","quote":"cash totaled US$41.2 million","value":41.2,"scale":"millions","unit":"USD"}
 {"claim_id":"c2","source":"filing","quote":"exact verbatim phrase","byte_span":{"start":120,"end":141}}
 ```
 - Required fields: `claim_id` (unique), `source` (matches `--bind <NAME>=<DOCUMENT>`), `quote` (non-empty verbatim string).

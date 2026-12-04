@@ -50,7 +50,7 @@ import init, { verify_ground_json, redline_compare, sha256_hex } from "./pkg/cmd
 await init();
 
 // 1. Ground quotes, numeric scales, and lock.v0 hashes locally in the tab
-const doc = new TextEncoder().encode("As of September 30, 2026, cash totaled $41.2 million.");
+const doc = new TextEncoder().encode("As of September 30, 2026, cash totaled US$41.2 million.");
 const lockJson = JSON.stringify({
   version: "lock.v0",
   members: [{ path: "q3.txt", bytes_hash: `sha256:${sha256_hex(doc)}` }],
@@ -58,7 +58,7 @@ const lockJson = JSON.stringify({
 const claim = JSON.stringify({
   claim_id: "cash_q3",
   source: "q3",
-  quote: "cash totaled $41.2 million",
+  quote: "cash totaled US$41.2 million",
   value: 41.2,
   scale: "millions",
   unit: "USD",
@@ -71,7 +71,7 @@ const diff = JSON.parse(redline_compare(oldFilingBytes, newFilingBytes, "html-te
 // Separates numeric_changed / clause_added from formatting_only; text redacted when explicit=false
 ```
 
-> **Known issue (`verify ground`):** Current `verify` and `@cmdrvl/web` builds match quotes without word/number boundaries, accept any matching number in the quote span, and do not yet compare `unit`. Fixing this is tracked as a P0 bug in [`cmdrvl/verify`](https://github.com/cmdrvl/verify) (`bd-w2p`) with a follow-up pin bump in [`cmdrvl/web`](https://github.com/cmdrvl/web) (`bd-cp0`).
+> [Verify 0.9.2](https://github.com/cmdrvl/verify/releases/tag/v0.9.2) and [Web 0.2.0](https://github.com/cmdrvl/web/releases/tag/v0.2.0) enforce quote boundaries, bind numeric claims to the quoted number, and check declared units. Use an explicit currency marker such as `US$` when claiming `USD`. A bare `$` leaves the named currency ambiguous.
 
 ### In the Terminal or an AI Agent Session (Native Rust CLI)
 
