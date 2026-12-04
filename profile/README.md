@@ -148,12 +148,14 @@ The repositories below support larger data pipelines, local agent workflows, and
 </details>
 
 <details>
-<summary>Agent boundaries & local SDLC twins (veil, airlock, boundary-detectors, twinning)</summary>
+<summary>Agent boundaries, grounded charts & local SDLC twins (veil, airlock, portal, chart, boundary-detectors, twinning)</summary>
 
 | Repo | Interactive demo | What it does |
 |------|------------------|--------------|
 | **[veil](https://github.com/cmdrvl/veil)** | [Browser simulator](https://cmdrvl.com/tools/veil/) | Advisory, hook-based read-boundary guard that blocks direct agent reads (`Read`, `Grep`, `Bash`) of protected paths while allowing authorized metadata-safe local tools (includes a published bypass matrix) |
 | **[airlock](https://github.com/cmdrvl/airlock)** | [Browser simulator](https://cmdrvl.com/tools/airlock/) | Model-boundary manifest emitter that records and locally Ed25519-signs the exact payload fragments and claim levels (`RAW_DOCUMENT_ABSENT`, `STRICT_TELEMETRY_ONLY`) sent across a model boundary |
+| **[portal](https://github.com/cmdrvl/portal)** | [Tools directory](https://cmdrvl.com/tools/) | Compiles declarative boundary policies (and FINOS CALM controls) into SHA-256 IR, checks crossings (`portal-gate`), and replays whole-run obligations (`covenant`) |
+| **[chart](https://github.com/cmdrvl/chart)** | [Live verified chart](https://cmdrvl.com/stats/abs-15g-issuance-filings/) | Compiles deterministic grounded SVG/PNG charts from data tables and audits rendered SVG geometry and labels against locked sources |
 | **[boundary-detectors](https://github.com/cmdrvl/boundary-detectors)** | [Tools directory](https://cmdrvl.com/tools/) | Shared `#![forbid(unsafe_code)]` pure-Rust detectors (secrets, PII, tabular dumps, blobs, paths, magic bytes, and shingle Bloom filters) powering `veil` and `airlock` |
 | **[twinning](https://github.com/cmdrvl/twinning)** | [Guide & overview](https://cmdrvl.com/tools/twinning/) | Runnable local wire-protocol twins of **Postgres (`pgwire`)**, **Snowflake (HTTP + Arrow IPC)**, **OpenAPI 3.x REST**, and **MCP (JSON-RPC 2.0)** with millisecond snapshots and migration equivalence receipts |
 
@@ -175,6 +177,22 @@ The repositories below support larger data pipelines, local agent workflows, and
 | **[homebrew-tap](https://github.com/cmdrvl/homebrew-tap)** | Homebrew formulae and bottles for CMD+RVL CLI binaries |
 
 </details>
+
+---
+
+## Hosted MCP Servers & Agent APIs
+
+The local spine above is MIT-licensed and runs on your own files. When a workflow also needs upstream SEC filings, governed warehouse tables, provider-to-table lineage, contract review, or counterparty screening, CMD+RVL runs hosted MCP servers and pay-per-call HTTP APIs that feed directly into the same local receipts:
+
+| Surface | Access | What it adds alongside local CLI tools |
+|---|---|---|
+| **[Receipts MCP](https://cmdrvl.com/tools/receipts/)** | Free, no key | Verify supported CMBS claims against live SEC ABS-EE and 10-D filings with citations and explicit `unchecked_spans` |
+| **[EDGAR MCP](https://cmdrvl.com/tools/edgar/)** | Keyed (request access) | Resolve issuers/CIKs and query SEC filing metadata, amendments, and cadence upstream of `redline` and `verify` |
+| **[Reveal](https://cmdrvl.com/tools/reveal/), [Data](https://cmdrvl.com/tools/data/), [Evidence](https://cmdrvl.com/tools/evidence/), [GEO](https://cmdrvl.com/tools/geo/) & [News](https://cmdrvl.com/tools/news/) MCPs** | Keyed (Loom stack) | Discover catalog grain, run guarded read-only warehouse SQL, trace provider/channel/S3 lineage, resolve U.S. addresses to Census tracts, and inspect retained CRE & data-center news |
+| **[Vigil MCP](https://cmdrvl.com/tools/vigil/) & [Signet MCP](https://cmdrvl.com/tools/signet/)** | Keyed (request access) | Filing findings, CRA evaluations, agreement obligations, screening (`Vigil`), and policy-scored SOW/MSA/order-form contract review (`Signet`) |
+| **[x402 Evidence Pack API](https://cmdrvl.com/x402/) & [$1 Vigil KYC API](https://cmdrvl.com/tools/vigil-kyc/)** | Pay-per-call HTTP (x402 / MPP) | Sealed SEC 10-K evidence packs + live HTML claim grounding (`x402.cmdrvl.com`), and $1 public-list counterparty screening with PDF evidence |
+
+See the full directory and client setup guides at **[cmdrvl.com/mcp-servers/](https://cmdrvl.com/mcp-servers/)**.
 
 ---
 
@@ -203,7 +221,7 @@ brew install cmdrvl/tap/{redline,shape,rvl,verify,lock,pack}
 Full CLI suite via Homebrew:
 
 ```bash
-brew install cmdrvl/tap/{vacuum,cmdrvl-hash,fingerprint,profile,lock,shape,rvl,redline,verify,coverage,cmdrvl-benchmark,assess,canon,pack,veil,airlock,twinning,decoding}
+brew install cmdrvl/tap/{vacuum,cmdrvl-hash,fingerprint,profile,lock,shape,rvl,redline,verify,coverage,cmdrvl-benchmark,assess,canon,chart,portal,pack,veil,airlock,twinning,decoding}
 ```
 
 *(`cmdrvl-hash` installs `hashbytes`; `cmdrvl-benchmark` installs `benchmark`; `vacuum` installs `vacuum` and `s3-to-vacuum`; `twinning` installs `twinning` and `twinning-mcp`.)*
@@ -221,7 +239,12 @@ curl -fsSL https://raw.githubusercontent.com/cmdrvl/receipts/main/install.sh | b
 - [cmdrvl.com](https://cmdrvl.com)
 - [Interactive CLI Tools Directory (17 offline demos)](https://cmdrvl.com/tools/)
 - [Browser WASM (`cmdrvl/web`)](https://github.com/cmdrvl/web)
-- [MCP servers](https://cmdrvl.com/mcp-servers/)
+- [MCP servers & client setup](https://cmdrvl.com/mcp-servers/)
+- [x402 Evidence Pack & Agent APIs](https://cmdrvl.com/x402/)
+- [AI Needs More Structure (interactive Wi-Fi-off Rust WASM essay)](https://cmdrvl.com/blog/ai-needs-more-structure/)
+- [Live verified spine pack: SEC Form ABS-15G Filings](https://cmdrvl.com/stats/abs-15g-issuance-filings/)
+- [Open AI Stack vs. Hosted Financial Workspaces](https://cmdrvl.com/compare/)
+- [Workshops & Engagements](https://cmdrvl.com/packages/)
 - [signals.cmdrvl.com](https://signals.cmdrvl.com)
 - [dealcharts.org](https://dealcharts.org)
 - [@cmdrvl](https://x.com/cmdrvl) on X
