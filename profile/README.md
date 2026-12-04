@@ -12,6 +12,8 @@ Most agent workflows burn massive token budgets feeding full filings, spreadshee
 
 It runs two ways: locally as **native CLI tools** ([`cmdrvl`](https://github.com/cmdrvl/cmdrvl) & [`homebrew-tap`](https://github.com/cmdrvl/homebrew-tap)) for engineers and AI agents, or directly in a **browser tab** ([`@cmdrvl/web`](https://github.com/cmdrvl/web)) with zero server and zero file uploads.
 
+> **Try all 15 CLI tools offline in your browser (zero install, zero upload):** Visit **[cmdrvl.com/tools/](https://cmdrvl.com/tools/)** for interactive 4-step walkthroughs across the open-source CLI suite plus 12 copy-ready Claude Artifact prompts for the pure data and evidence tools.
+
 ---
 
 ## What You Can Do Today
@@ -108,17 +110,17 @@ The open-source tools check **mechanical ground truth** (bytes, spans, structure
 
 ## Core Verification Stack
 
-| Repo | What it does |
-|------|-------------|
-| **[web](https://github.com/cmdrvl/web)** | Serial `wasm32-unknown-unknown` build of CMD+RVL (`@cmdrvl/web`). **Live today:** `verify_ground_json`, `verify_ground_multi_json`, `redline_compare`, `sha256_hex`, `blake3_hex`, `engine_info`, plus a ready-to-paste Claude Artifact verifier prompt. |
-| **[redline](https://github.com/cmdrvl/redline)** | Deterministic prose and HTML diff reporting exact `[start, end)` byte spans in original files, classifying `numeric_changed`, `clause_added`, `clause_removed`, and `formatting_only` (available via Homebrew `redline` and Browser WASM via `web`) |
-| **[verify](https://github.com/cmdrvl/verify)** | Evaluates declared single-table and cross-relation constraints (`verify.constraint.v1`, backed by DuckDB in CLI mode) plus pure-Rust quote and numeric-scale grounding (`verify ground`) |
-| **[shape](https://github.com/cmdrvl/shape)** | Structural comparability gate: checks schema overlap, key uniqueness, granularity, and type shifts before you diff |
-| **[rvl](https://github.com/cmdrvl/rvl)** | Finds the smallest ranked set of numeric cells explaining >=95% of unscaled change, or proves nothing moved above tolerance |
-| **[lock](https://github.com/cmdrvl/lock)** | `Cargo.lock` for data: pins artifacts, hashes, fingerprints, and tool versions into a self-hashed JSON lockfile |
-| **[pack](https://github.com/cmdrvl/pack)** | Bundles lockfiles, reports, profiles, and registries into a closed-set, content-addressed evidence pack verifiable offline (`pack verify`) |
-| **[receipts](https://github.com/cmdrvl/receipts)** | One-command MIT skills for Claude Code, Codex, Gemini CLI, and Cursor wrapping `shape`, `rvl`, and `pack` into 30-second verifiable CSV receipts |
-| **[cmdrvl](https://github.com/cmdrvl/cmdrvl)** | *(Early scaffolding)* Unified porcelain CLI front door (`orient`, `inspect`, `diff`, `check`, `receipt`, `doctor`, plus git-style `cmdrvl-<subcommand>` plugin dispatch) |
+| Repo | Interactive demo | What it does |
+|------|------------------|--------------|
+| **[web](https://github.com/cmdrvl/web)** | [All 15 demos](https://cmdrvl.com/tools/) | Serial `wasm32-unknown-unknown` build of CMD+RVL (`@cmdrvl/web`). **Live today:** `verify_ground_json`, `verify_ground_multi_json`, `redline_compare`, `sha256_hex`, `blake3_hex`, `engine_info`, plus a ready-to-paste Claude Artifact verifier prompt. |
+| **[redline](https://github.com/cmdrvl/redline)** | [CLI & WASM](https://github.com/cmdrvl/web) | Deterministic prose and HTML diff reporting exact `[start, end)` byte spans in original files, classifying `numeric_changed`, `clause_added`, `clause_removed`, and `formatting_only` (available via Homebrew `redline` and Browser WASM via `web`) |
+| **[verify](https://github.com/cmdrvl/verify)** | [Live demo](https://cmdrvl.com/tools/verify/) | Evaluates declared single-table and cross-relation constraints (`verify.constraint.v1`, backed by DuckDB in CLI mode) plus pure-Rust quote and numeric-scale grounding (`verify ground`) |
+| **[shape](https://github.com/cmdrvl/shape)** | [Live demo](https://cmdrvl.com/tools/shape/) | Structural comparability gate: checks schema overlap, key uniqueness, granularity, and type shifts before you diff |
+| **[rvl](https://github.com/cmdrvl/rvl)** | [Live demo](https://cmdrvl.com/tools/rvl/) | Finds the smallest ranked set of numeric cells explaining >=95% of unscaled change, or proves nothing moved above tolerance |
+| **[lock](https://github.com/cmdrvl/lock)** | [Live demo](https://cmdrvl.com/tools/lock/) | `Cargo.lock` for data: pins artifacts, hashes, fingerprints, and tool versions into a self-hashed JSON lockfile |
+| **[pack](https://github.com/cmdrvl/pack)** | [Live demo](https://cmdrvl.com/tools/pack/) | Bundles lockfiles, reports, profiles, and registries into a closed-set, content-addressed evidence pack verifiable offline (`pack verify`) |
+| **[receipts](https://github.com/cmdrvl/receipts)** | [Tools directory](https://cmdrvl.com/tools/) | One-command MIT skills for Claude Code, Codex, Gemini CLI, and Cursor wrapping `shape`, `rvl`, and `pack` into 30-second verifiable CSV receipts |
+| **[cmdrvl](https://github.com/cmdrvl/cmdrvl)** | [Tools directory](https://cmdrvl.com/tools/) | *(Early scaffolding)* Unified porcelain CLI front door (`orient`, `inspect`, `diff`, `check`, `receipt`, `doctor`, plus git-style `cmdrvl-<subcommand>` plugin dispatch) |
 
 Typical CLI pipeline: `shape` -> `rvl` / `verify` -> `pack` (add `lock` upstream for pinned input hashes). For AI coding agents, paste [`SYSTEM_PROMPT.md`](https://github.com/cmdrvl/.github/blob/main/profile/SYSTEM_PROMPT.md) into your system prompt or see [`AGENT_PROMPT.md`](https://github.com/cmdrvl/.github/blob/main/profile/AGENT_PROMPT.md) for CLI contracts, exit codes, zero-retention flags, and refusal recovery.
 
@@ -131,29 +133,29 @@ The repositories below support larger data pipelines, local agent workflows, and
 <details>
 <summary>Data prep, provenance, and grading (profile, fingerprint, canon, coverage, decoding, assess, benchmark, vacuum, hashbytes)</summary>
 
-| Repo | What it does |
-|------|-------------|
-| **[profile](https://github.com/cmdrvl/profile)** | Drafts, lints, slices preambles, suggests keys, and freezes immutable SHA-256 column-scoping configs for downstream tools |
-| **[fingerprint](https://github.com/cmdrvl/fingerprint)** | Deterministic template recognition and content hashing across CSV, Excel (`.xlsx`/`.xls`), PDF, HTML, and Markdown |
-| **[canon](https://github.com/cmdrvl/canon)** | Deterministic identifier and entity resolution against versioned local registries, plus evidence sessions and crosswalk exports |
-| **[coverage](https://github.com/cmdrvl/coverage)** | Deterministic population coverage (`k/N`, `$obs/$declared`), field completeness, and statistical adequacy (`n`, `n_eff`, `n_indep`, stratum balance, `canon` unresolved intervals) emitting `assess`-ready `policy_signals` bands |
-| **[decoding](https://github.com/cmdrvl/decoding)** | Deterministic convergence engine that settles conflicting multi-source claims with source-ancestry deduplication |
-| **[assess](https://github.com/cmdrvl/assess)** | Turns upstream evidence bundles into a deterministic `PROCEED` / `PROCEED_WITH_RISK` / `ESCALATE` / `BLOCK` verdict from versioned policy YAML |
-| **[benchmark](https://github.com/cmdrvl/benchmark)** | Scores candidate extractions against human-validated gold assertions, separating `wrong_value` (accuracy) from `missing` (coverage) |
-| **[vacuum](https://github.com/cmdrvl/vacuum)** | Enumerates directories into a deterministic sorted JSONL manifest (ships `vacuum` and `s3-to-vacuum`) |
-| **[hashbytes](https://github.com/cmdrvl/hash)** | Constant-memory, parallel SHA-256 / BLAKE3 byte identity over manifest streams (Homebrew formula: `cmdrvl-hash`) |
+| Repo | Interactive demo | What it does |
+|------|------------------|--------------|
+| **[profile](https://github.com/cmdrvl/profile)** | [Live demo](https://cmdrvl.com/tools/profile/) | Drafts, lints, slices preambles, suggests keys, and freezes immutable SHA-256 column-scoping configs for downstream tools |
+| **[fingerprint](https://github.com/cmdrvl/fingerprint)** | [Live demo](https://cmdrvl.com/tools/fingerprint/) | Deterministic template recognition and content hashing across CSV, Excel (`.xlsx`/`.xls`), PDF, HTML, and Markdown |
+| **[canon](https://github.com/cmdrvl/canon)** | [Live demo](https://cmdrvl.com/tools/canon/) | Deterministic identifier and entity resolution against versioned local registries, plus evidence sessions and crosswalk exports |
+| **[coverage](https://github.com/cmdrvl/coverage)** | [Tools directory](https://cmdrvl.com/tools/) | Deterministic population coverage (`k/N`, `$obs/$declared`), field completeness, and statistical adequacy (`n`, `n_eff`, `n_indep`, stratum balance, `canon` unresolved intervals) emitting `assess`-ready `policy_signals` bands |
+| **[decoding](https://github.com/cmdrvl/decoding)** | [Live demo](https://cmdrvl.com/tools/decoding/) | Deterministic convergence engine that settles conflicting multi-source claims with source-ancestry deduplication |
+| **[assess](https://github.com/cmdrvl/assess)** | [Live demo](https://cmdrvl.com/tools/assess/) | Turns upstream evidence bundles into a deterministic `PROCEED` / `PROCEED_WITH_RISK` / `ESCALATE` / `BLOCK` verdict from versioned policy YAML |
+| **[benchmark](https://github.com/cmdrvl/benchmark)** | [Live demo](https://cmdrvl.com/tools/benchmark/) | Scores candidate extractions against human-validated gold assertions, separating `wrong_value` (accuracy) from `missing` (coverage) |
+| **[vacuum](https://github.com/cmdrvl/vacuum)** | [Browser simulator](https://cmdrvl.com/tools/vacuum/) | Enumerates directories into a deterministic sorted JSONL manifest (ships `vacuum` and `s3-to-vacuum`) |
+| **[hashbytes](https://github.com/cmdrvl/hash)** | [Live demo](https://cmdrvl.com/tools/hash/) | Constant-memory, parallel SHA-256 / BLAKE3 byte identity over manifest streams (Homebrew formula: `cmdrvl-hash`) |
 
 </details>
 
 <details>
 <summary>Agent boundaries & local SDLC twins (veil, airlock, boundary-detectors, twinning)</summary>
 
-| Repo | What it does |
-|------|-------------|
-| **[veil](https://github.com/cmdrvl/veil)** | Advisory, hook-based read-boundary guard that blocks direct agent reads (`Read`, `Grep`, `Bash`) of protected paths while allowing authorized metadata-safe local tools (includes a published bypass matrix) |
-| **[airlock](https://github.com/cmdrvl/airlock)** | Model-boundary manifest emitter that records and locally Ed25519-signs the exact payload fragments and claim levels (`RAW_DOCUMENT_ABSENT`, `STRICT_TELEMETRY_ONLY`) sent across a model boundary |
-| **[boundary-detectors](https://github.com/cmdrvl/boundary-detectors)** | Shared `#![forbid(unsafe_code)]` pure-Rust detectors (secrets, PII, tabular dumps, blobs, paths, magic bytes, and shingle Bloom filters) powering `veil` and `airlock` |
-| **[twinning](https://github.com/cmdrvl/twinning)** | Runnable local wire-protocol twins of **Postgres (`pgwire`)**, **Snowflake (HTTP + Arrow IPC)**, **OpenAPI 3.x REST**, and **MCP (JSON-RPC 2.0)** with millisecond snapshots and migration equivalence receipts |
+| Repo | Interactive demo | What it does |
+|------|------------------|--------------|
+| **[veil](https://github.com/cmdrvl/veil)** | [Browser simulator](https://cmdrvl.com/tools/veil/) | Advisory, hook-based read-boundary guard that blocks direct agent reads (`Read`, `Grep`, `Bash`) of protected paths while allowing authorized metadata-safe local tools (includes a published bypass matrix) |
+| **[airlock](https://github.com/cmdrvl/airlock)** | [Browser simulator](https://cmdrvl.com/tools/airlock/) | Model-boundary manifest emitter that records and locally Ed25519-signs the exact payload fragments and claim levels (`RAW_DOCUMENT_ABSENT`, `STRICT_TELEMETRY_ONLY`) sent across a model boundary |
+| **[boundary-detectors](https://github.com/cmdrvl/boundary-detectors)** | [Tools directory](https://cmdrvl.com/tools/) | Shared `#![forbid(unsafe_code)]` pure-Rust detectors (secrets, PII, tabular dumps, blobs, paths, magic bytes, and shingle Bloom filters) powering `veil` and `airlock` |
+| **[twinning](https://github.com/cmdrvl/twinning)** | [Guide & overview](https://cmdrvl.com/tools/twinning/) | Runnable local wire-protocol twins of **Postgres (`pgwire`)**, **Snowflake (HTTP + Arrow IPC)**, **OpenAPI 3.x REST**, and **MCP (JSON-RPC 2.0)** with millisecond snapshots and migration equivalence receipts |
 
 </details>
 
@@ -217,6 +219,7 @@ curl -fsSL https://raw.githubusercontent.com/cmdrvl/receipts/main/install.sh | b
 ## Links
 
 - [cmdrvl.com](https://cmdrvl.com)
+- [Interactive CLI Tools Directory (15 offline demos)](https://cmdrvl.com/tools/)
 - [Browser WASM (`cmdrvl/web`)](https://github.com/cmdrvl/web)
 - [MCP servers](https://cmdrvl.com/mcp-servers/)
 - [signals.cmdrvl.com](https://signals.cmdrvl.com)
