@@ -180,6 +180,17 @@ The repositories below support larger data pipelines, local agent workflows, and
 
 ---
 
+## Live Production Showcase: Private Credit Watch
+
+**[privatecredit.watch](https://privatecredit.watch)** runs the CMD+RVL spine in production on public SEC Business Development Company (BDC) filings (Q3 2026):
+
+- **Reconciled SEC filings (`verify`):** [171 BDCs across 334 reporting periods](https://privatecredit.watch/bdc) ($545.88B Q3 2026 declared fair value, 59,033 holdings), with all 334 Schedule of Investments totals reconciled to $0.00 against printed filings and XBRL/SEC DERA discrepancies surfaced on individual fund pages such as [Ares Capital (ARCC, +$5.31B DERA gap)](https://privatecredit.watch/bdc/ARCC).
+- **Entity & loan resolution (`canon`):** [4,992 multi-BDC borrowers and 2,027 OpenFIGI loan keys](https://privatecredit.watch/borrowers) (exposing 64 same-loan mark spreads >= 5 pts), [33 NAICS/SIC canonical industries](https://privatecredit.watch/industries), and [2,576 printed SEC security strings mapped to 27 canonical instrument classes](https://privatecredit.watch/investment-types).
+- **Market coverage & sealed packs (`coverage` + `pack`):** [11 market denominators and 9 downloadable `.pack.tar` Roster & Claim Packs](https://privatecredit.watch/coverage) (30/30 VanEck BIZD direct equity weight, 98% active SEC BDCs) backed by a [SHA-256 snapshot manifest](https://privatecredit.watch/checksums).
+- **Rebuilt private credit research (`benchmark` + WebAssembly):** Interactive SEC-filing tie-outs against [KBRA BDC non-accrual rates](https://privatecredit.watch/research/kbra-non-accruals) (with downloadable `benchmark.v0` receipt, gold JSONL, and candidate CSV), [With Intelligence listed BDC Price-to-NAV discounts](https://privatecredit.watch/research/with-intelligence-price-to-nav), and [Pathway Research Q3 2026 non-traded BDC redemptions](https://privatecredit.watch/research/bdc-redemptions). Agent endpoints: [`llms.txt`](https://privatecredit.watch/llms.txt) and [`.well-known/agent-card.json`](https://privatecredit.watch/.well-known/agent-card.json).
+
+---
+
 ## Hosted MCP Servers & Agent APIs
 
 The local spine above is MIT-licensed and runs on your own files. When a workflow also needs upstream SEC filings, governed warehouse tables, provider-to-table lineage, contract review, or counterparty screening, CMD+RVL runs hosted MCP servers and pay-per-call HTTP APIs that feed directly into the same local receipts:
@@ -243,6 +254,7 @@ curl -fsSL https://raw.githubusercontent.com/cmdrvl/receipts/main/install.sh | b
 - [x402 Evidence Pack & Agent APIs](https://cmdrvl.com/x402/)
 - [AI Needs More Structure (interactive Wi-Fi-off Rust WASM essay)](https://cmdrvl.com/blog/ai-needs-more-structure/)
 - [Live verified spine pack: SEC Form ABS-15G Filings](https://cmdrvl.com/stats/abs-15g-issuance-filings/)
+- [Private Credit Watch (171 reconciled BDCs, OpenFIGI loan marks, and rebuilt research)](https://privatecredit.watch) · [`llms.txt`](https://privatecredit.watch/llms.txt)
 - [Open AI Stack vs. Hosted Financial Workspaces](https://cmdrvl.com/compare/)
 - [Workshops & Engagements](https://cmdrvl.com/packages/)
 - [signals.cmdrvl.com](https://signals.cmdrvl.com)
