@@ -1,64 +1,35 @@
 # CMD+RVL
 
-**Fast, deterministic Rust tools that diff filings, check spreadsheets, and seal auditable receipts — so AI agents read only what changed.**
+**Check filings, spreadsheets, and AI outputs in seconds — right in your browser or through your AI agent.**
 
-Most AI document and data workflows burn massive token budgets stuffing entire SEC filings, contracts, and spreadsheets into a prompt, or asking an agent to write brittle one-off Python. CMD+RVL replaces that glue with small, MIT-licensed Rust tools that run in milliseconds locally — or offline inside a browser tab via WebAssembly — so your model only reads the few paragraphs or cells that actually need judgment.
+Most AI document and data workflows burn massive token budgets feeding entire filings and spreadsheets to a model, or depend on brittle scripts. CMD+RVL replaces that with fast, deterministic Rust tools that run **offline in your browser tab** (zero install, zero admin rights, zero file uploads) or locally for your AI agents.
 
-- **Try offline in your browser (zero install, zero upload):** [cmdrvl.com/tools/](https://cmdrvl.com/tools/)
-- **Install the core CLI via Homebrew:** `brew install cmdrvl/tap/{redline,shape,rvl,verify,lock,pack}`
-- **Try with your AI agent** (Claude Code, Codex, Gemini CLI, Cursor):
-  > *"Read `https://github.com/cmdrvl` and show me how much time and token spend these tools could save on my current workflow."*
-  >
-  > *(For AI agents: full CLI contracts, schemas, exit codes, and install steps live in [AGENT_PROMPT.md](https://github.com/cmdrvl/.github/blob/main/profile/AGENT_PROMPT.md) and [SYSTEM_PROMPT.md](https://github.com/cmdrvl/.github/blob/main/profile/SYSTEM_PROMPT.md).)*
+### **[→ Try the Web Tools Now (No Install, Works Offline): `cmdrvl.com/tools/`](https://cmdrvl.com/tools/)**
 
----
-
-## See It in 10 Seconds
-
-```text
-# 1. Diff two HTML filings — ignore CSS/reflow noise, get exact original byte spans
-$ redline 8k_old.htm 8k_new.htm --explicit
-REDLINE  CHANGES FOUND
-  Hunks: 2 semantic (1 clause_added, 1 numeric_changed), 2 formatting_only
-  hunk-002  numeric_changed  old[781,788)  new[800,807)
-    - 450,000
-    + 475,000
-  hunk-003  clause_added     old[843,843)  new[862,928)
-    +  Ms. Avery will also receive a one-time signing bonus of $100,000.
-
-# 2. Catch schema drift before a spreadsheet diff runs bad math
-$ shape nov.csv dec.csv --key loan_id
-SHAPE    INCOMPATIBLE
-  Types: balance: numeric -> non-numeric
-
-# 3. Isolate the handful of cells driving a spreadsheet swing
-$ rvl old.csv new.csv --key id --explicit
-RVL      REAL CHANGE
-  Checked: 1,003 rows, 3 numeric columns (3,009 cells)
-  3 cells explain 95.2% of total numeric change (threshold 95.0%):
-    1. NVDA.market_value_usd  +1.12e6  (4,250,000 -> 5,370,000)
-    2. MSFT.market_value_usd  -5.1e5   (3,890,000 -> 3,380,000)
-    3. AAPL.cost_basis_usd    +274000  (1,920,000 -> 2,194,000)
-
-# 4. Seal inputs, rules, and outputs into one offline-verifiable evidence folder
-$ pack verify evidence/2026-q4/
-pack verify: OK  (pack_id: sha256:71cd27ee3a69cf0e...)
-```
+> **On a locked-down work laptop?** You do not need admin rights, Homebrew, or a terminal. Open **[cmdrvl.com/tools/](https://cmdrvl.com/tools/)**, turn off Wi-Fi if you like, and run `redline`, `rvl`, `shape`, `verify`, `lock`, `pack`, and `hash` directly in your browser tab — nothing ever leaves your machine.
 
 ---
 
 ## Start With One Job
 
-You do not need to adopt a whole framework. Pick the single tool that fits what you are doing today:
+Pick what you are trying to check today. Every core tool opens straight in your browser:
 
-| If you want to... | Tool | Try / Install |
+| What you want to do | Run in browser (no install) | Open-source repo |
 |---|---|---|
-| **Diff two filings, contracts, or HTML pages** without formatting noise | **[redline](https://github.com/cmdrvl/redline)** | [Live browser demo](https://cmdrvl.com/tools/redline/) · `brew install cmdrvl/tap/redline` |
-| **Find what actually moved between two CSVs or Excel files** | **[shape](https://github.com/cmdrvl/shape)** + **[rvl](https://github.com/cmdrvl/rvl)** | [Live browser demo](https://cmdrvl.com/tools/rvl/) · `brew install cmdrvl/tap/{shape,rvl}` |
-| **Add 30-second verifiable CSV receipts** to Claude Code, Codex, Gemini CLI, or Cursor | **[receipts](https://github.com/cmdrvl/receipts)** | One-line skill installer (wraps `shape`, `rvl`, `pack`) |
-| **Verify quotes, numbers, table rules, and offline audit packs** | **[verify](https://github.com/cmdrvl/verify)** + **[lock](https://github.com/cmdrvl/lock)** + **[pack](https://github.com/cmdrvl/pack)** | [Live browser demo](https://cmdrvl.com/tools/verify/) · `brew install cmdrvl/tap/{verify,lock,pack}` |
-| **Run the same verification offline in a browser tab or Claude Artifact** | **[`@cmdrvl/web`](https://github.com/cmdrvl/web)** | Compiled Rust WebAssembly — zero server, zero file uploads |
-| **Keep AI agents off production databases and sensitive local files** | **[twinning](https://github.com/cmdrvl/twinning)** · **[veil](https://github.com/cmdrvl/veil)** · **[airlock](https://github.com/cmdrvl/airlock)** | Local Postgres/Snowflake/REST/MCP twins + read/model boundary guards |
+| **Compare two filings, contracts, or HTML pages** without formatting noise | **[Open Redline →](https://cmdrvl.com/tools/redline/)** | [`redline`](https://github.com/cmdrvl/redline) |
+| **Find the few numbers driving a spreadsheet or CSV swing** | **[Open RVL →](https://cmdrvl.com/tools/rvl/)** · **[Shape →](https://cmdrvl.com/tools/shape/)** | [`rvl`](https://github.com/cmdrvl/rvl) · [`shape`](https://github.com/cmdrvl/shape) |
+| **Check quotes, numeric scales, and table rules offline** | **[Open Verify →](https://cmdrvl.com/tools/verify/)** · **[Pack →](https://cmdrvl.com/tools/pack/)** | [`verify`](https://github.com/cmdrvl/verify) · [`lock`](https://github.com/cmdrvl/lock) · [`pack`](https://github.com/cmdrvl/pack) |
+| **Embed zero-upload checks in a web page or Claude Artifact** | **[Browse all 17 web demos →](https://cmdrvl.com/tools/)** | [`@cmdrvl/web`](https://github.com/cmdrvl/web) |
+| **Keep AI agents off production databases and sensitive files** | **[Explore Twinning →](https://cmdrvl.com/tools/twinning/)** · **[Veil →](https://cmdrvl.com/tools/veil/)** | [`twinning`](https://github.com/cmdrvl/twinning) · [`veil`](https://github.com/cmdrvl/veil) · [`airlock`](https://github.com/cmdrvl/airlock) |
+
+---
+
+## Three Ways to Use CMD+RVL
+
+1. **In your browser (zero install, zero uploads):** Open **[cmdrvl.com/tools/](https://cmdrvl.com/tools/)** to use the compiled Rust WebAssembly tools directly on your own files, or grab a copy-paste **Claude Artifact** verifier from [`cmdrvl/web`](https://github.com/cmdrvl/web).
+2. **With your AI agent (Claude Code, Codex, Gemini CLI, Cursor):** Paste this prompt — no manual setup required:
+   > *"Read `https://github.com/cmdrvl` and show me how much time and token spend these tools could save on my current workflow."*
+3. **With live SEC & financial data (no local setup):** Connect our **[hosted MCP servers](https://cmdrvl.com/mcp-servers/)** (`Receipts`, `EDGAR`, `Reveal`, `Data`, `Evidence`, `Vigil`, `Signet`) or pay-per-call **[`x402` Evidence Pack API](https://cmdrvl.com/x402/)**.
 
 ---
 
@@ -70,33 +41,58 @@ These tools verify **mechanical facts**: exact bytes, quote spans, schemas, nume
 
 ## Live in Production
 
-- **[Private Credit Watch](https://privatecredit.watch)** — Runs this stack in production on public SEC BDC filings, reconciling Schedules of Investments to `$0.00` against printed totals and exposing filed XBRL discrepancies, SEC DERA bulk-feed drift (such as [Ares Capital Q3 2026, `+$5.31B`](https://privatecredit.watch/bdc/ARCC)), cross-BDC borrower mark spreads, and SEC-rebuilt research tie-outs ([live counts & `llms.txt`](https://privatecredit.watch/llms.txt)).
-- **[Interactive Offline Tools](https://cmdrvl.com/tools/)** — Browser WebAssembly demos and Claude Artifact verifiers that work with Wi-Fi turned off.
-- **[Hosted MCP Servers & Pay-Per-Call APIs](https://cmdrvl.com/mcp-servers/)** — When a workflow also needs live SEC filings, warehouse tables, lineage, contract review, or counterparty screening: `Receipts` (free CMBS verification), `EDGAR`, `Reveal`, `Data`, `Evidence`, `GEO`, `News`, `Vigil`, `Signet`, plus pay-per-call [`x402` Evidence Packs](https://cmdrvl.com/x402/).
+- **[Private Credit Watch](https://privatecredit.watch)** — Runs this stack on public SEC BDC filings, reconciling Schedules of Investments to `$0.00` against printed totals and exposing filed XBRL discrepancies, SEC DERA bulk-feed drift (such as [Ares Capital Q3 2026, `+$5.31B`](https://privatecredit.watch/bdc/ARCC)), cross-BDC borrower mark spreads, and SEC-rebuilt research tie-outs ([live counts & `llms.txt`](https://privatecredit.watch/llms.txt)).
+- **[Offline Web Playground](https://cmdrvl.com/tools/)** — Interactive Rust WebAssembly tools and Claude Artifact prompts that run locally in your browser tab.
+- **[DealCharts](https://dealcharts.org)** — Public structured-finance records tied back to underlying SEC filings.
 
 ---
 
-## Quick Install
+<details>
+<summary><strong>For Developers &amp; AI Agents: CLI Install, Agent Contracts &amp; Full Repo Catalog (click to expand)</strong></summary>
+
+### Agent Operator Guides
+- Full CLI contracts, schemas, exit codes, and refusal recovery: **[`AGENT_PROMPT.md`](https://github.com/cmdrvl/.github/blob/main/profile/AGENT_PROMPT.md)**
+- Short system prompt drop-in: **[`SYSTEM_PROMPT.md`](https://github.com/cmdrvl/.github/blob/main/profile/SYSTEM_PROMPT.md)**
+
+### CLI &amp; Skill Installation (macOS / Linux)
 
 ```bash
-# Core verification CLI (macOS / Linux via Homebrew)
+# Core verification CLI via Homebrew
 brew install cmdrvl/tap/{redline,shape,rvl,verify,lock,pack}
+
+# Full CLI suite via Homebrew
+brew install cmdrvl/tap/{vacuum,cmdrvl-hash,fingerprint,profile,lock,shape,rvl,redline,verify,coverage,cmdrvl-benchmark,assess,canon,chart,portal,pack,veil,airlock,twinning,decoding}
 
 # One-line agent skills (Claude Code, Codex, Gemini CLI, Cursor)
 curl -fsSL https://raw.githubusercontent.com/cmdrvl/receipts/main/install.sh | bash
 ```
 
-For browser WebAssembly (`@cmdrvl/web`) or a copy-paste Claude Artifact verifier with no build step, see **[cmdrvl/web](https://github.com/cmdrvl/web)**.
+### Example CLI Output (`redline`, `shape`, `rvl`, `pack`)
 
----
+```text
+$ redline 8k_old.htm 8k_new.htm --explicit
+REDLINE  CHANGES FOUND
+  Hunks: 2 semantic (1 clause_added, 1 numeric_changed), 2 formatting_only
+  hunk-002  numeric_changed  old[781,788)  new[800,807)   450,000 -> 475,000
+  hunk-003  clause_added     old[843,843)  new[862,928)   + Ms. Avery will also receive a one-time signing bonus of $100,000.
 
-<details>
-<summary><strong>Full Toolkit, Supporting Crates &amp; Agent Specs (click to expand)</strong></summary>
+$ shape nov.csv dec.csv --key loan_id
+SHAPE    INCOMPATIBLE
+  Types: balance: numeric -> non-numeric
 
-### Data Prep, Resolution & Grading
+$ rvl old.csv new.csv --key id --explicit
+RVL      REAL CHANGE
+  3 cells explain 95.2% of total numeric change (threshold 95.0%)
 
-| Repo | Demo | What it does |
+$ pack verify evidence/2026-q4/
+pack verify: OK  (pack_id: sha256:71cd27ee3a69cf0e...)
+```
+
+### Supporting Data, Boundary &amp; Pipeline Repositories
+
+| Repo | Web Demo | What it does |
 |---|---|---|
+| **[receipts](https://github.com/cmdrvl/receipts)** | [Tools](https://cmdrvl.com/tools/) | One-line agent skill wrapping `shape`, `rvl`, and `pack` into verifiable CSV receipts |
 | **[profile](https://github.com/cmdrvl/profile)** | [Demo](https://cmdrvl.com/tools/profile/) | Drafts, lints, and freezes immutable column-scoping configs for `shape` and `rvl` |
 | **[fingerprint](https://github.com/cmdrvl/fingerprint)** | [Demo](https://cmdrvl.com/tools/fingerprint/) | Deterministic template recognition across CSV, Excel, PDF, HTML, and Markdown |
 | **[canon](https://github.com/cmdrvl/canon)** | [Demo](https://cmdrvl.com/tools/canon/) | Versioned identifier and entity resolution against local registries |
@@ -110,18 +106,13 @@ For browser WebAssembly (`@cmdrvl/web`) or a copy-paste Claude Artifact verifier
 | **[portal](https://github.com/cmdrvl/portal)** | [Tools](https://cmdrvl.com/tools/) | Compiles declarative boundary policies and replays run obligations |
 | **[cmdrvl](https://github.com/cmdrvl/cmdrvl)** | [Tools](https://cmdrvl.com/tools/) | Unified porcelain CLI front door (`orient`, `inspect`, `diff`, `check`, `receipt`, `doctor`) |
 
-### Shared Libraries, Specialty Tools & Packaging
+### Shared Libraries, Specialty Tools &amp; Packaging
 
 - **Shared Rust crates:** [core](https://github.com/cmdrvl/core), [tabular](https://github.com/cmdrvl/tabular), [boundary-detectors](https://github.com/cmdrvl/boundary-detectors), [evidence-protocol](https://github.com/cmdrvl/evidence-protocol), [spine-rules](https://github.com/cmdrvl/spine-rules)
-- **Specialty & legacy tools:** [cmdrvl-xew](https://github.com/cmdrvl/cmdrvl-xew) (XBRL fragility packs), [regret](https://github.com/cmdrvl/regret) (git rework detection), [edgar-change-interpreter](https://github.com/cmdrvl/edgar-change-interpreter) (early Claude skill), [edgar-fabric-ingest](https://github.com/cmdrvl/edgar-fabric-ingest) (EDGAR TypeScript reference), [homebrew-tap](https://github.com/cmdrvl/homebrew-tap)
-- **Full Homebrew suite:**
-  ```bash
-  brew install cmdrvl/tap/{vacuum,cmdrvl-hash,fingerprint,profile,lock,shape,rvl,redline,verify,coverage,cmdrvl-benchmark,assess,canon,chart,portal,pack,veil,airlock,twinning,decoding}
-  ```
-- **Agent guides:** [AGENT_PROMPT.md](https://github.com/cmdrvl/.github/blob/main/profile/AGENT_PROMPT.md) · [SYSTEM_PROMPT.md](https://github.com/cmdrvl/.github/blob/main/profile/SYSTEM_PROMPT.md)
+- **Specialty &amp; legacy tools:** [cmdrvl-xew](https://github.com/cmdrvl/cmdrvl-xew) (XBRL fragility packs), [regret](https://github.com/cmdrvl/regret) (git rework detection), [edgar-change-interpreter](https://github.com/cmdrvl/edgar-change-interpreter) (early Claude skill), [edgar-fabric-ingest](https://github.com/cmdrvl/edgar-fabric-ingest) (EDGAR TypeScript reference), [homebrew-tap](https://github.com/cmdrvl/homebrew-tap)
 
 </details>
 
 ---
 
-[cmdrvl.com](https://cmdrvl.com) · [Offline Tools](https://cmdrvl.com/tools/) · [Private Credit Watch](https://privatecredit.watch) · [DealCharts](https://dealcharts.org) · [MCP Servers](https://cmdrvl.com/mcp-servers/) · [Workshops & Engagements](https://cmdrvl.com/packages/) · [@cmdrvl](https://x.com/cmdrvl)
+[cmdrvl.com](https://cmdrvl.com) · [Web Tools (Offline)](https://cmdrvl.com/tools/) · [Private Credit Watch](https://privatecredit.watch) · [DealCharts](https://dealcharts.org) · [MCP Servers](https://cmdrvl.com/mcp-servers/) · [Workshops & Engagements](https://cmdrvl.com/packages/) · [@cmdrvl](https://x.com/cmdrvl)
