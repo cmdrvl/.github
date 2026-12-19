@@ -2,11 +2,13 @@
 
 **Check filings, spreadsheets, and AI outputs in seconds — right in your browser or through your AI agent.**
 
-Most AI document and data workflows burn massive token budgets feeding entire filings and spreadsheets to a model, or depend on brittle scripts. CMD+RVL replaces that with fast, deterministic Rust tools that run **offline in your browser tab** (zero install, zero admin rights, zero file uploads) or locally for your AI agents.
+<a href="https://cmdrvl.com/tools/">
+  <img src="https://raw.githubusercontent.com/cmdrvl/.github/main/profile/assets/cmdrvl-github-hero.jpg" alt="CMD+RVL: Before (raw 5 MB filings and spreadsheets stuffed into AI chat) vs. After (offline in your browser at cmdrvl.com/tools/ with exact diff spans and verified receipts, zero install and zero uploads)." width="100%" />
+</a>
 
-### **[→ Try the Web Tools Now (No Install, Works Offline): `cmdrvl.com/tools/`](https://cmdrvl.com/tools/)**
+### **[→ Try the Web Tools Now (No Install, Works Offline): `cmdrvl.com/tools/`](https://cmdrvl.com/tools/)** · **[Use Inside Claude Web (Paste 1 Prompt) →](https://github.com/cmdrvl/web/blob/main/examples/claude-artifact-prompt.md)**
 
-> **On a locked-down work laptop?** You do not need admin rights, Homebrew, or a terminal. Open **[cmdrvl.com/tools/](https://cmdrvl.com/tools/)**, turn off Wi-Fi if you like, and run `redline`, `rvl`, `shape`, `verify`, `lock`, `pack`, and `hash` directly in your browser tab — nothing ever leaves your machine.
+> **On a locked-down work laptop?** You do not need admin rights, Homebrew, or a terminal. Open **[cmdrvl.com/tools/](https://cmdrvl.com/tools/)**, turn off Wi-Fi if you like, and run `redline`, `rvl`, `shape`, `verify`, `lock`, `pack`, and `hash` directly in your browser tab — nothing ever leaves your machine. Or paste **[our 1-prompt Claude Artifact verifier](https://github.com/cmdrvl/web/blob/main/examples/claude-artifact-prompt.md)** directly into Claude Web.
 
 ---
 
