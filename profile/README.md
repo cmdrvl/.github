@@ -26,12 +26,11 @@ Pick what you are trying to check today. Every core tool opens straight in your 
 
 ---
 
-## Three Ways to Use CMD+RVL
+## Start Free in Two Minutes
 
-1. **In your browser (zero install, zero uploads):** Open **[cmdrvl.com/tools/](https://cmdrvl.com/tools/)** to use the compiled Rust WebAssembly tools directly on your own files, or grab a copy-paste **Claude Artifact** verifier from [`cmdrvl/web`](https://github.com/cmdrvl/web).
+1. **In your browser (zero install, zero uploads):** Open **[cmdrvl.com/tools/](https://cmdrvl.com/tools/)** to run the compiled Rust WebAssembly tools on your own files, or paste **[our 1-prompt Claude Artifact verifier](https://github.com/cmdrvl/web/blob/main/examples/claude-artifact-prompt.md)** into Claude Web.
 2. **With your AI agent (Claude Code, Codex, Gemini CLI, Cursor):** Paste this prompt — no manual setup required:
    > *"Read `https://github.com/cmdrvl` and show me how much time and token spend these tools could save on my current workflow."*
-3. **With live SEC & financial data (no local setup):** Connect our **[hosted MCP servers](https://cmdrvl.com/mcp-servers/)** (`Receipts`, `EDGAR`, `Reveal`, `Data`, `Evidence`, `Vigil`, `Signet`) or pay-per-call **[`x402` Evidence Pack API](https://cmdrvl.com/x402/)**.
 
 ---
 
@@ -46,6 +45,15 @@ These tools verify **mechanical facts**: exact bytes, quote spans, schemas, nume
 - **[Private Credit Watch](https://privatecredit.watch)** — Runs this stack on public SEC BDC filings, reconciling Schedules of Investments to `$0.00` against printed totals and exposing filed XBRL discrepancies, SEC DERA bulk-feed drift (such as [Ares Capital Q3 2026, `+$5.31B`](https://privatecredit.watch/bdc/ARCC)), cross-BDC borrower mark spreads, and SEC-rebuilt research tie-outs ([live counts & `llms.txt`](https://privatecredit.watch/llms.txt)).
 - **[Offline Web Playground](https://cmdrvl.com/tools/)** — Interactive Rust WebAssembly tools and Claude Artifact prompts that run locally in your browser tab.
 - **[DealCharts](https://dealcharts.org)** — Public structured-finance records tied back to underlying SEC filings.
+
+---
+
+## Need More Evidence?
+
+When you want to go beyond local checks on individual files:
+
+- **Paid [Evidence MCP](https://cmdrvl.com/tools/evidence/) &amp; [CMD+RVL MCP Suite](https://cmdrvl.com/mcp-servers/):** Trace lineage, inspect landed SEC filings, and record verifiable receipts over our reconciled **public financial data** (`EDGAR`, `Reveal`, `Data`, `Evidence`, `Vigil`, `Signet`) — or run the exact same verification stack **with your own private data inside your environment**.
+- **Pay-per-call [`x402` APIs](https://cmdrvl.com/x402/):** Pull sealed SEC evidence packs, live HTML claim grounding, and **[$1 Vigil KYC screening](https://cmdrvl.com/tools/vigil-kyc/)** per request with no contract or onboarding.
 
 ---
 
